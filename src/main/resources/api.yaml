@@ -1,0 +1,80 @@
+openapi: 3.0.3
+info:
+  title: Logistica CEP API
+  description: API de busca de CEP com auditoria de consultas.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Servidor Local
+tags:
+  - name: CEP
+    description: Operações relacionadas a CEPs
+paths:
+  /ceps/{cep}:
+    get:
+      tags:
+        - CEP
+      summary: Busca endereço por CEP
+      operationId: consultarCep
+      parameters:
+        - name: cep
+          in: path
+          required: true
+          description: CEP a ser buscado (somente números ou com traço)
+          schema:
+            type: string
+            pattern: '^\d{5}-?\d{3}$'
+            example: '01001-000'
+      responses:
+        '200':
+          description: Sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EnderecoResponse'
+        '400':
+          description: CEP com formato inválido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: CEP não encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Erro interno no servidor ou no provedor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  schemas:
+    EnderecoResponse:
+      type: object
+      properties:
+        cep:
+          type: string
+        logradouro:
+          type: string
+        complemento:
+          type: string
+        bairro:
+          type: string
+        localidade:
+          type: string
+        uf:
+          type: string
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: integer
+        message:
+          type: string
+        timestamp:
+          type: string
+          format: date-time

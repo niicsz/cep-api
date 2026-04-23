@@ -1,0 +1,25 @@
+{
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPattern": "/ws/[0-9]{8}/json/"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "cep": "{{request.path.[1]}}",
+      "logradouro": "Rua Fictícia, {{randomValue type='NUMERIC' length=3}}",
+      "complemento": "",
+      "bairro": "Bairro Padrão",
+      "localidade": "Cidade Exemplo",
+      "uf": "EX",
+      "ibge": "1234567",
+      "gia": "1234",
+      "ddd": "99",
+      "siafi": "1234"
+    }
+  }
+}

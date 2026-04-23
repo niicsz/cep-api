@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: cep-api
+  data:
+    mongodb:
+      uri: mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@localhost:27017/${MONGO_DATABASE}?authSource=admin
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+
+viacep:
+  url: http://localhost:8082
